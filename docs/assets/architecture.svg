@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" width="1120" height="340" role="img" aria-label="ZREA 4-Tier Zero-Bloat Hybrid Architecture">
+  <rect width="1120" height="340" rx="20" fill="#000000" stroke="rgba(255,255,255,0.12)"/>
+  <text x="36" y="42" fill="#828692" font-family="ui-monospace, Menlo, monospace" font-size="11.5" letter-spacing="1.6">ZREA 4-TIER ZERO-BLOAT HYBRID ARCHITECTURE · SONNEV</text>
+
+  <!-- Tier 0 -->
+  <g transform="translate(36, 66)">
+    <rect width="242" height="236" rx="16" fill="#181818" stroke="rgba(255,255,255,0.1)"/>
+    <rect x="18" y="18" width="66" height="22" rx="5" fill="#272727"/>
+    <text x="30" y="33" fill="#F9EAD6" font-family="ui-monospace, Menlo, monospace" font-size="11">TIER 0</text>
+    <text x="18" y="68" fill="#F5F1EA" font-family="-apple-system, sans-serif" font-size="17" font-weight="600">Agent Skill</text>
+    <text x="18" y="90" fill="#7FC8A0" font-family="ui-monospace, Menlo, monospace" font-size="12">4,179 B (&lt;= 6 KB)</text>
+    <text x="18" y="122" fill="#A3A6AE" font-family="-apple-system, sans-serif" font-size="12.5">Claude Code · Codex</text>
+    <text x="18" y="142" fill="#A3A6AE" font-family="-apple-system, sans-serif" font-size="12.5">Cursor · Gemini CLI</text>
+    <text x="18" y="176" fill="#828692" font-family="ui-monospace, Menlo, monospace" font-size="11">• Fingerprint first</text>
+    <text x="18" y="196" fill="#828692" font-family="ui-monospace, Menlo, monospace" font-size="11">• seen / inferred / unknown</text>
+    <text x="18" y="216" fill="#828692" font-family="ui-monospace, Menlo, monospace" font-size="11">• Zero-MCP CLI fallback</text>
+  </g>
+
+  <path d="M 284 184 L 304 184" stroke="#B39C89" stroke-width="2"/>
+
+  <!-- Tier 1 -->
+  <g transform="translate(308, 66)">
+    <rect width="242" height="236" rx="16" fill="#181818" stroke="rgba(249,234,214,0.28)"/>
+    <rect x="18" y="18" width="66" height="22" rx="5" fill="#272727"/>
+    <text x="30" y="33" fill="#F9EAD6" font-family="ui-monospace, Menlo, monospace" font-size="11">TIER 1</text>
+    <text x="18" y="68" fill="#F5F1EA" font-family="-apple-system, sans-serif" font-size="17" font-weight="600">5-Tool MCP + CLI</text>
+    <text x="18" y="90" fill="#7FC8A0" font-family="ui-monospace, Menlo, monospace" font-size="12">2,154 B (&lt;= 3 KB)</text>
+    <text x="18" y="122" fill="#A3A6AE" font-family="ui-monospace, Menlo, monospace" font-size="12">1. probe   2. query</text>
+    <text x="18" y="142" fill="#A3A6AE" font-family="ui-monospace, Menlo, monospace" font-size="12">3. trace   4. diff</text>
+    <text x="18" y="162" fill="#A3A6AE" font-family="ui-monospace, Menlo, monospace" font-size="12">5. verify</text>
+    <text x="18" y="196" fill="#828692" font-family="ui-monospace, Menlo, monospace" font-size="11">• Hard max_tokens cap</text>
+    <text x="18" y="216" fill="#828692" font-family="ui-monospace, Menlo, monospace" font-size="11">• --clean-room guard</text>
+  </g>
+
+  <path d="M 556 184 L 576 184" stroke="#B39C89" stroke-width="2"/>
+
+  <!-- Tier 2 -->
+  <g transform="translate(580, 66)">
+    <rect width="242" height="236" rx="16" fill="#181818" stroke="rgba(255,255,255,0.1)"/>
+    <rect x="18" y="18" width="66" height="22" rx="5" fill="#272727"/>
+    <text x="30" y="33" fill="#F9EAD6" font-family="ui-monospace, Menlo, monospace" font-size="11">TIER 2</text>
+    <text x="18" y="68" fill="#F5F1EA" font-family="-apple-system, sans-serif" font-size="17" font-weight="600">Local SQLite Daemon</text>
+    <text x="18" y="90" fill="#7FC8A0" font-family="ui-monospace, Menlo, monospace" font-size="12">127.0.0.1 · 5.35 ms</text>
+    <text x="18" y="122" fill="#A3A6AE" font-family="-apple-system, sans-serif" font-size="12.5">Shared across all agents</text>
+    <text x="18" y="142" fill="#A3A6AE" font-family="-apple-system, sans-serif" font-size="12.5">SHA-256 content cache</text>
+    <text x="18" y="176" fill="#828692" font-family="ui-monospace, Menlo, monospace" font-size="11">• node:sqlite + fallback</text>
+    <text x="18" y="196" fill="#828692" font-family="ui-monospace, Menlo, monospace" font-size="11">• Mandatory PII redactor</text>
+    <text x="18" y="216" fill="#828692" font-family="ui-monospace, Menlo, monospace" font-size="11">• ~/.zrea/config.json scope</text>
+  </g>
+
+  <path d="M 828 184 L 848 184" stroke="#B39C89" stroke-width="2"/>
+
+  <!-- Tier 3 -->
+  <g transform="translate(852, 66)">
+    <rect width="232" height="236" rx="16" fill="#181818" stroke="rgba(127,200,160,0.28)"/>
+    <rect x="18" y="18" width="66" height="22" rx="5" fill="#272727"/>
+    <text x="30" y="33" fill="#7FC8A0" font-family="ui-monospace, Menlo, monospace" font-size="11">TIER 3</text>
+    <text x="18" y="68" fill="#F5F1EA" font-family="-apple-system, sans-serif" font-size="17" font-weight="600">Analyzers &amp; Sandbox</text>
+    <text x="18" y="90" fill="#F9EAD6" font-family="ui-monospace, Menlo, monospace" font-size="12">Lazy external bridges</text>
+    <text x="18" y="122" fill="#A3A6AE" font-family="-apple-system, sans-serif" font-size="12.5">Web · Electron · APK</text>
+    <text x="18" y="142" fill="#A3A6AE" font-family="-apple-system, sans-serif" font-size="12.5">.NET/Unity · PE/ELF/WASM</text>
+    <text x="18" y="176" fill="#828692" font-family="ui-monospace, Menlo, monospace" font-size="11">• Isolated Playwright CDP</text>
+    <text x="18" y="196" fill="#828692" font-family="ui-monospace, Menlo, monospace" font-size="11">• OpenAPI 3.1 + Zod mock</text>
+    <text x="18" y="216" fill="#828692" font-family="ui-monospace, Menlo, monospace" font-size="11">• diff_test parity runner</text>
+  </g>
+</svg>

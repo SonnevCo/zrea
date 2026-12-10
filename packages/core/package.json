@@ -1,0 +1,33 @@
+{
+  "name": "@sonnevhq/zrea-core",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://zrea.sonnev.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sonnevco/zrea.git",
+    "directory": "packages/core"
+  },
+  "author": "SONNEV <support@sonnev.com> (https://sonnev.com)",
+  "maintainers": [{ "name": "some1-ops", "url": "https://github.com/some1-ops" }],
+  "description": "ZREA core engine by SONNEV: magic-byte fingerprinter, SQLite session cache, local daemon, token pager, secret/PII redactor, and scope guard.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "LICENSE"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {}
+}

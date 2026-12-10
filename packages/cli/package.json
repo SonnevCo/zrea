@@ -1,0 +1,50 @@
+{
+  "name": "zrea",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://zrea.sonnev.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sonnevco/zrea.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/sonnevco/zrea/issues"
+  },
+  "author": "SONNEV <support@sonnev.com> (https://sonnev.com)",
+  "maintainers": [{ "name": "some1-ops", "url": "https://github.com/some1-ops" }],
+  "keywords": [
+    "reverse-engineering",
+    "mcp",
+    "agent-skill",
+    "clean-room",
+    "electron",
+    "asar",
+    "apk",
+    "binary-analysis",
+    "sonnev",
+    "zrea"
+  ],
+  "description": "ZREA by SONNEV — Zero-Bloat Reverse Engineer Anything. Deconstruct any app with 5 MCP tools, SQLite caching, local redaction, and verified clean-room rebuilds.",
+  "bin": {
+    "zrea": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "skill", "README.md", "LICENSE"],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@sonnevhq/zrea-analyzers": "workspace:*",
+    "@sonnevhq/zrea-core": "workspace:*",
+    "@sonnevhq/zrea-mcp": "workspace:*",
+    "@sonnevhq/zrea-sandbox": "workspace:*"
+  }
+}

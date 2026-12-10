@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Animated ZREA terminal workflow showing probe, diff, and clean-room parity verification">
+  <style>
+    .frame { opacity: 0; animation: cycle 12s infinite; }
+    .f1 { animation-delay: 0s; }
+    .f2 { animation-delay: 4s; }
+    .f3 { animation-delay: 8s; }
+    @keyframes cycle {
+      0%, 3% { opacity: 0; }
+      6%, 30% { opacity: 1; }
+      33%, 100% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .frame { animation: none; opacity: 0; }
+      .f1 { opacity: 1; }
+    }
+  </style>
+
+  <rect width="960" height="400" rx="18" fill="#0B0B0B" stroke="rgba(255,255,255,0.12)"/>
+  <rect width="960" height="40" rx="18" fill="#181818"/>
+  <rect y="22" width="960" height="18" fill="#181818"/>
+  <line x1="0" y1="40" x2="960" y2="40" stroke="rgba(255,255,255,0.08)"/>
+
+  <circle cx="24" cy="20" r="5" fill="#5F636E"/>
+  <circle cx="42" cy="20" r="5" fill="#5F636E"/>
+  <circle cx="60" cy="20" r="5" fill="#5F636E"/>
+  <text x="86" y="24" fill="#A3A6AE" font-family="ui-monospace, Menlo, monospace" font-size="12">zrea — live demo capture (win32/x64 · Node v24.11.1 · node:sqlite)</text>
+
+  <!-- Frame 1: Electron IPC Map -->
+  <g class="frame f1" font-family="ui-monospace, Menlo, monospace" font-size="13">
+    <text x="28" y="76" fill="#F9EAD6">$ zrea probe ./acme-desktop.asar &amp;&amp; zrea query sess_910f19d3 ipc "*" --max-tokens 1200</text>
+    <text x="28" y="108" fill="#828692"># Demo 1 · Electron ASAR Architecture &amp; IPC Map (cached probe 5.35ms, query 3.29ms)</text>
+    <text x="28" y="140" fill="#7FC8A0">target_type: "electron"  frameworks: ["Electron"]  sdks: ["PostHog", "Sentry", "Stripe"]</text>
+    <text x="28" y="176" fill="#F5F1EA">IPC Map (5 items · ~842 tokens &lt;= 1200 hard cap):</text>
+    <text x="28" y="206" fill="#A3A6AE">  [seen] billing:checkout   bidirectional (ipcMain.handle &lt;-&gt; ipcRenderer.invoke)</text>
+    <text x="28" y="232" fill="#A3A6AE">  [seen] workspace:list     bidirectional (ipcMain.handle &lt;-&gt; ipcRenderer.invoke)</text>
+    <text x="28" y="258" fill="#A3A6AE">  [seen] workspace:create   bidirectional (ipcMain.handle &lt;-&gt; ipcRenderer.invoke)</text>
+    <text x="28" y="284" fill="#A3A6AE">  [seen] telemetry:event    bidirectional (ipcMain.on     &lt;-&gt; ipcRenderer.send)</text>
+    <text x="28" y="310" fill="#F9EAD6">  [seen] contextBridge:acmeBridge -&gt; listWorkspaces, createWorkspace, openCheckout, track</text>
+    <text x="28" y="352" fill="#7FC8A0">BrowserWindow: nodeIntegration=false  contextIsolation=true  sandbox=true  webSecurity=true</text>
+  </g>
+
+  <!-- Frame 2: Cross-Version Diff -->
+  <g class="frame f2" font-family="ui-monospace, Menlo, monospace" font-size="13">
+    <text x="28" y="76" fill="#F9EAD6">$ zrea diff ./web-v1 ./web-v2 --focus endpoints,feature_flags,sdks</text>
+    <text x="28" y="108" fill="#828692"># Demo 2 · Cross-Version Behavioral Changelog (+8 added, -5 removed · ~1,129 tokens)</text>
+    <text x="28" y="146" fill="#7FC8A0">  [+endpoints]     Added POST /api/v2/copilot/run (fetch)            [evidence=seen]</text>
+    <text x="28" y="172" fill="#7FC8A0">  [+endpoints]     Added GET  /api/v2/collab/rooms (fetch)           [evidence=seen]</text>
+    <text x="28" y="198" fill="#7FC8A0">  [+endpoints]     Added tRPC copilot.stream (useMutation)           [evidence=seen]</text>
+    <text x="28" y="224" fill="#E08A7C">  [-endpoints]     Removed POST /api/v1/export/csv                   [evidence=seen]</text>
+    <text x="28" y="254" fill="#7FC8A0">  [+feature_flags] Added ai_copilot_v2 default=true                  [evidence=seen]</text>
+    <text x="28" y="280" fill="#7FC8A0">  [+feature_flags] Added realtime_collab default=true                [evidence=seen]</text>
+    <text x="28" y="306" fill="#E08A7C">  [-feature_flags] Removed legacy_csv_export                         [evidence=seen]</text>
+    <text x="28" y="340" fill="#F9EAD6">  [sdks]           Removed Mixpanel -&gt; Added PostHog  (JWT/API keys locally redacted)</text>
+  </g>
+
+  <!-- Frame 3: Clean-Room Parity -->
+  <g class="frame f3" font-family="ui-monospace, Menlo, monospace" font-size="13">
+    <text x="28" y="76" fill="#F9EAD6">$ zrea verify sess_web_v1 diff_test --rebuild-cmd "node ./clean-out/server.mjs"</text>
+    <text x="28" y="108" fill="#828692"># Demo 3 · Clean-Room Spec + Stateful 127.0.0.1 Mock + Differential Parity Gate</text>
+    <text x="28" y="144" fill="#F5F1EA">1. Generated (clean_room_verified=true · zero verbatim source):</text>
+    <text x="28" y="170" fill="#A3A6AE">   spec.md · openapi.json · schemas.ts · state-machine.json · io-vectors.json · server.mjs</text>
+    <text x="28" y="210" fill="#F5F1EA">2. Differential Parity Report: 5/5 passed (100% pass rate · 898.39 ms):</text>
+    <text x="28" y="238" fill="#7FC8A0">   [PASS] POST /api/v1/export/csv   expected 201 == 201   (27ms)</text>
+    <text x="28" y="264" fill="#7FC8A0">   [PASS] GET  /api/v1/projects     expected 200 == 200   (8ms)</text>
+    <text x="28" y="290" fill="#7FC8A0">   [PASS] POST /api/v1/projects     expected 201 == 201   (8ms)</text>
+    <text x="28" y="316" fill="#7FC8A0">   [PASS] POST /graphql             expected 201 == 201   (8ms)</text>
+    <text x="28" y="342" fill="#7FC8A0">   [PASS] GET  /trpc/project.list   expected 200 == 200   (4ms)</text>
+  </g>
+
+  <text x="28" y="384" fill="#5F636E" font-family="ui-monospace, Menlo, monospace" font-size="11">Run locally: pnpm demo:electron  ·  pnpm demo:diff  ·  pnpm demo:cleanroom</text>
+</svg>

@@ -1,0 +1,36 @@
+{
+  "name": "@sonnevhq/zrea-sandbox",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://zrea.sonnev.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sonnevco/zrea.git",
+    "directory": "packages/sandbox"
+  },
+  "author": "SONNEV <support@sonnev.com> (https://sonnev.com)",
+  "maintainers": [{ "name": "some1-ops", "url": "https://github.com/some1-ops" }],
+  "description": "ZREA behavioral diffing, OpenAPI 3.1 + Zod schema inference, stateful local mock/RL server generator, clean-room spec exporter, and differential parity verifier.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "LICENSE"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@sonnevhq/zrea-analyzers": "workspace:*",
+    "@sonnevhq/zrea-core": "workspace:*"
+  }
+}

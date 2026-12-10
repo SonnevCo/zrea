@@ -1,0 +1,44 @@
+{
+  "name": "@sonnevhq/zrea-analyzers",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://zrea.sonnev.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sonnevco/zrea.git",
+    "directory": "packages/analyzers"
+  },
+  "author": "SONNEV <support@sonnev.com> (https://sonnev.com)",
+  "maintainers": [{ "name": "some1-ops", "url": "https://github.com/some1-ops" }],
+  "description": "Modular static and dynamic analysis adapters for ZREA (Web/JS, Electron ASAR, Chrome Extensions, Android APK, .NET/Unity, Native PE/ELF/Mach-O/WASM, Firmware, Playwright CDP).",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "LICENSE"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@electron/asar": "^4.3.4",
+    "@sonnevhq/zrea-core": "workspace:*"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.40.0"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.zrea/
+.gh-packages-stage/
+bench/results/
+packages/cli/skill/
+packages/*/LICENSE
+packages/cli/README.md
+.DS_Store
+Thumbs.db

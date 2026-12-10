@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="ZREA by SONNEV — Zero-Bloat Reverse Engineer Anything">
+  <defs>
+    <linearGradient id="bgLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="100%" stop-color="#F1EDE6"/>
+    </linearGradient>
+    <pattern id="gridLight" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0,0,0,0.045)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="360" rx="24" fill="url(#bgLight)"/>
+  <rect width="1200" height="360" rx="24" fill="url(#gridLight)"/>
+  <rect x="0.5" y="0.5" width="1199" height="359" rx="24" fill="none" stroke="rgba(0,0,0,0.1)"/>
+
+  <rect x="56" y="44" width="290" height="28" rx="6" fill="#FFFFFF" stroke="rgba(0,0,0,0.1)"/>
+  <circle cx="74" cy="58" r="4" fill="#1E7F53"/>
+  <text x="88" y="62" fill="#2A2723" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="1.4">MIT OPEN SOURCE · BUILT BY SONNEV</text>
+
+  <text x="56" y="142" fill="#111111" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="60" font-weight="600" letter-spacing="-2">ZREA</text>
+  <text x="234" y="140" fill="#5A5D66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="400" letter-spacing="-0.6">Zero-Bloat Reverse Engineer Anything</text>
+
+  <text x="56" y="186" fill="#464952" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19">
+    Deconstruct any app. Five lean MCP tools. Shared SQLite cache. Verified clean-room rebuilds.
+  </text>
+
+  <g transform="translate(56, 224)">
+    <rect width="176" height="68" rx="14" fill="#FFFFFF" stroke="rgba(0,0,0,0.09)"/>
+    <text x="16" y="26" fill="#686C76" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="1.2">MCP SCHEMA</text>
+    <text x="16" y="51" fill="#111111" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600">2,154 B</text>
+    <text x="100" y="51" fill="#1E7F53" font-family="ui-monospace, Menlo, monospace" font-size="11">5 tools</text>
+  </g>
+  <g transform="translate(248, 224)">
+    <rect width="176" height="68" rx="14" fill="#FFFFFF" stroke="rgba(0,0,0,0.09)"/>
+    <text x="16" y="26" fill="#686C76" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="1.2">SKILL.MD</text>
+    <text x="16" y="51" fill="#111111" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600">4,179 B</text>
+    <text x="102" y="51" fill="#1E7F53" font-family="ui-monospace, Menlo, monospace" font-size="11">&lt;= 6 KB</text>
+  </g>
+  <g transform="translate(440, 224)">
+    <rect width="176" height="68" rx="14" fill="#FFFFFF" stroke="rgba(0,0,0,0.09)"/>
+    <text x="16" y="26" fill="#686C76" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="1.2">CACHED PROBE</text>
+    <text x="16" y="51" fill="#111111" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600">5.35 ms</text>
+    <text x="104" y="51" fill="#6E5A49" font-family="ui-monospace, Menlo, monospace" font-size="11">SQLite</text>
+  </g>
+  <g transform="translate(632, 224)">
+    <rect width="186" height="68" rx="14" fill="#FFFFFF" stroke="rgba(0,0,0,0.09)"/>
+    <text x="16" y="26" fill="#686C76" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="1.2">CLEAN-ROOM PARITY</text>
+    <text x="16" y="51" fill="#1E7F53" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600">100%</text>
+    <text x="74" y="51" fill="#464952" font-family="ui-monospace, Menlo, monospace" font-size="11">5/5 vectors</text>
+  </g>
+
+  <g transform="translate(888, 56)">
+    <rect width="256" height="246" rx="20" fill="#FFFFFF" stroke="rgba(0,0,0,0.1)"/>
+    <text x="20" y="32" fill="#686C76" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="1.4">5-TOOL PIPELINE</text>
+    <g font-family="ui-monospace, Menlo, monospace" font-size="12">
+      <rect x="20" y="48" width="216" height="30" rx="8" fill="#F5F1EA" stroke="rgba(0,0,0,0.14)"/>
+      <text x="34" y="67" fill="#111111">01 probe</text><text x="166" y="67" fill="#1E7F53">5.35ms</text>
+      <rect x="20" y="86" width="216" height="30" rx="8" fill="#FAF8F5" stroke="rgba(0,0,0,0.08)"/>
+      <text x="34" y="105" fill="#111111">02 query</text><text x="166" y="105" fill="#5A5D66">3.29ms</text>
+      <rect x="20" y="124" width="216" height="30" rx="8" fill="#FAF8F5" stroke="rgba(0,0,0,0.08)"/>
+      <text x="34" y="143" fill="#111111">03 trace</text><text x="148" y="143" fill="#6E5A49">redacted</text>
+      <rect x="20" y="162" width="216" height="30" rx="8" fill="#FAF8F5" stroke="rgba(0,0,0,0.08)"/>
+      <text x="34" y="181" fill="#111111">04 diff</text><text x="158" y="181" fill="#5A5D66">v1 -&gt; v2</text>
+      <rect x="20" y="200" width="216" height="30" rx="8" fill="#ECF7F1" stroke="rgba(30,127,83,0.3)"/>
+      <text x="34" y="219" fill="#1E7F53">05 verify</text><text x="160" y="219" fill="#1E7F53">parity</text>
+    </g>
+  </g>
+
+  <text x="56" y="330" fill="#686C76" font-family="ui-monospace, Menlo, monospace" font-size="11.5">zrea.sonnev.com  ·  npx zrea setup  ·  github.com/sonnevco/zrea  ·  @sonnevhq</text>
+</svg>

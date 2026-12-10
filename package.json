@@ -1,0 +1,44 @@
+{
+  "name": "zrea-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://zrea.sonnev.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sonnevco/zrea.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sonnevco/zrea/issues"
+  },
+  "author": "SONNEV <support@sonnev.com> (https://sonnev.com)",
+  "maintainers": [
+    {
+      "name": "some1-ops",
+      "url": "https://github.com/some1-ops"
+    }
+  ],
+  "description": "ZREA — Zero-Bloat Reverse Engineer Anything. Unified 5-tool MCP + CLI reverse-engineering engine by SONNEV with persistent SQLite caching, mandatory local redaction, and clean-room parity verification.",
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "scripts": {
+    "build": "pnpm -r --workspace-concurrency=1 run build",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "pnpm -r run typecheck",
+    "bench": "node bench/run-bench.mjs",
+    "publish:sync": "node scripts/publish-dual.mjs sync",
+    "publish:stage-gh": "node scripts/publish-dual.mjs stage-gh",
+    "demo:electron": "node demos/demo-1-electron-ipc.mjs",
+    "demo:diff": "node demos/demo-2-version-diff.mjs",
+    "demo:cleanroom": "node demos/demo-3-clean-room-parity.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}
