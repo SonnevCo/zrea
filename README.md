@@ -148,6 +148,21 @@ Measured locally on **Windows (`win32/x64`), Node `v24.11.1`, `node:sqlite`** ag
 
 ---
 
+## More by SONNEV
+
+| Product | Description | Link |
+| :--- | :--- | :--- |
+| **Sonnev** | Parent company building foundational systems for autonomous agents & operations | [sonnev.com](https://sonnev.com) |
+| **Gate** | Deterministic policy barrier, human approvals & cryptographic audit receipts for AI agents | [gate.sonnev.com](https://gate.sonnev.com) |
+| **Nodal** | Universal AI capability registry, 1,663+ indexed skills & MCP servers | [nodal.sonnev.com](https://nodal.sonnev.com) |
+| **ZREA** | Zero-bloat 5-tool MCP reverse-engineering engine & clean-room parity verifier | [zrea.sonnev.com](https://zrea.sonnev.com) |
+| **Ghostwriter** | Strategic high-stakes communication & reply intelligence engine | [ghostwriter.sonnev.com](https://ghostwriter.sonnev.com) |
+| **Messiah** | Personal AI assistant taking real actions in chat with explicit approvals | [messiah.sonnev.com](https://messiah.sonnev.com) |
+| **Campwork** | Curated university student freelance marketplace with milestone escrow | [campwork.site](https://campwork.site) |
+| **ScaleWithMotion** | Video production studio & social automation systems | [scalewithmotion.sonnev.com](https://scalewithmotion.sonnev.com) |
+
+---
+
 ## Credits & License
 
 Built and developed by **[SONNEV](https://sonnev.com)** ([github.com/sonnevco](https://github.com/sonnevco) · [@sonnevhq](https://x.com/sonnevhq) · [npm @sonnevhq](https://www.npmjs.com/org/sonnevhq)).  
