@@ -11,7 +11,7 @@ export default defineConfig({
       "@sonnevhq/zrea-analyzers": path.resolve(rootDir, "packages/analyzers/src/index.ts"),
       "@sonnevhq/zrea-sandbox": path.resolve(rootDir, "packages/sandbox/src/index.ts"),
       "@sonnevhq/zrea-mcp": path.resolve(rootDir, "packages/mcp/src/index.ts"),
-      "zrea": path.resolve(rootDir, "packages/cli/src/index.ts")
+      "@sonnevhq/zrea": path.resolve(rootDir, "packages/cli/src/index.ts")
     }
   },
   test: {

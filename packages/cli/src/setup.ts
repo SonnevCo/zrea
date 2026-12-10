@@ -117,7 +117,7 @@ export function runSetup(options: SetupOptions = {}): SetupAction[] {
       : ["claude", "codex", "cursor", "gemini"];
 
   const zreaCommand = options.zreaCommand ?? "npx";
-  const zreaArgs = options.zreaArgs ?? ["-y", "zrea", "mcp"];
+  const zreaArgs = options.zreaArgs ?? ["-y", "@sonnevhq/zrea", "mcp"];
   const skillSrc = options.skillSourcePath ?? resolveDefaultSkillPath();
   const skillExists = fs.existsSync(skillSrc);
   const actions: SetupAction[] = [];

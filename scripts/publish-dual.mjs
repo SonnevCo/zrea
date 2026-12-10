@@ -38,7 +38,7 @@ function stageGitHubPackages(stagingDir) {
     "@sonnevhq/zrea-analyzers": "@sonnevco/zrea-analyzers",
     "@sonnevhq/zrea-sandbox": "@sonnevco/zrea-sandbox",
     "@sonnevhq/zrea-mcp": "@sonnevco/zrea-mcp",
-    "zrea": "@sonnevco/zrea"
+    "@sonnevhq/zrea": "@sonnevco/zrea"
   };
 
   for (const pkg of packages) {

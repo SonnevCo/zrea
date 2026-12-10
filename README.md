@@ -32,14 +32,14 @@
 ```bash
 # 1. Auto-register ZREA (5-tool MCP + SKILL.md) for Claude Code, Codex, Cursor, and Gemini CLI
 #    Creates timestamped .bak backups automatically; preview first with --dry-run
-npx zrea setup --dry-run
-npx zrea setup
+npx @sonnevhq/zrea setup --dry-run
+npx @sonnevhq/zrea setup
 
 # 2. Check Node, SQLite, MCP/skill budgets, and optional external RE engines (winget / brew / apt)
-npx zrea doctor
+npx @sonnevhq/zrea doctor
 
 # 3. Fingerprint any app, bundle, ASAR, APK, .NET assembly, native binary, or URL
-npx zrea probe ./path/to/app.asar --json
+npx @sonnevhq/zrea probe ./path/to/app.asar --json
 ```
 
 ### Live Demo Capture (`probe` → `query` → `diff` → `verify`)
