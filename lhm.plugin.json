@@ -1,0 +1,187 @@
+{
+  "author": "SONNEV",
+  "description": "ZREA — Zero-Bloat Reverse Engineer Anything. Unified 5-tool MCP + CLI reverse-engineering engine by SONNEV with persistent SQLite caching, mandatory local redaction, and clean-room parity verification.",
+  "homepage": "https://zrea.sonnev.com",
+  "identifier": "sonnevco-zrea",
+  "name": "ZREA",
+  "prompts": [],
+  "resources": [],
+  "tools": [
+    {
+      "name": "probe",
+      "description": "Fingerprint target (app/APK/ASAR/binary/URL), detect stack & SDKs, cache index, return session_id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string"
+          },
+          "goal": {
+            "type": "string"
+          },
+          "clean_room": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "target"
+        ]
+      }
+    },
+    {
+      "name": "query",
+      "description": "Page token-budgeted indexed artifacts with deterministic cursor & mandatory redaction.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "symbols",
+              "strings",
+              "ast",
+              "decompile",
+              "call_graph",
+              "ipc",
+              "endpoints",
+              "configs",
+              "manifest",
+              "sdk_usage"
+            ]
+          },
+          "selector": {
+            "type": "string"
+          },
+          "cursor": {
+            "type": "string"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 4000
+          },
+          "clean_room": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "session_id",
+          "kind",
+          "selector"
+        ]
+      }
+    },
+    {
+      "name": "trace",
+      "description": "Capture runtime network/IPC events via isolated browser/proxy with local PII/secret redaction.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "web_cdp",
+              "electron_ipc",
+              "http_proxy",
+              "frida"
+            ]
+          },
+          "url_or_launch": {
+            "type": "string"
+          },
+          "filter": {
+            "type": "string"
+          },
+          "duration_sec": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          },
+          "redact": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "session_id",
+          "mode"
+        ]
+      }
+    },
+    {
+      "name": "diff",
+      "description": "Diff two app/bundle/binary versions across endpoints, feature flags, IPC, SDKs, permissions, security, symbols.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target_a": {
+            "type": "string"
+          },
+          "target_b": {
+            "type": "string"
+          },
+          "focus": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "endpoints",
+                "feature_flags",
+                "ipc",
+                "symbols",
+                "sdks",
+                "permissions",
+                "security"
+              ]
+            }
+          },
+          "max_tokens": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 4000
+          }
+        },
+        "required": [
+          "target_a",
+          "target_b"
+        ]
+      }
+    },
+    {
+      "name": "verify",
+      "description": "Export clean-room OpenAPI/Zod spec, generate local stateful mock server, or run differential parity tests.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "generate_spec",
+              "generate_mock",
+              "diff_test"
+            ]
+          },
+          "rebuild_cmd": {
+            "type": "string"
+          },
+          "output_dir": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "mode"
+        ]
+      }
+    }
+  ],
+  "version": "0.1.0"
+}
