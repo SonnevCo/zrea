@@ -1,9 +1,30 @@
 {
   "author": "SONNEV",
+  "authorUrl": "https://github.com/SonnevCo",
+  "category": "developer",
+  "stdio": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@sonnevhq/zrea",
+      "mcp"
+    ]
+  },
   "description": "ZREA — Zero-Bloat Reverse Engineer Anything. Unified 5-tool MCP + CLI reverse-engineering engine by SONNEV with persistent SQLite caching, mandatory local redaction, and clean-room parity verification.",
   "homepage": "https://zrea.sonnev.com",
+  "icon": "https://raw.githubusercontent.com/SonnevCo/zrea/main/docs/assets/logo.png",
   "identifier": "sonnevco-zrea",
   "name": "ZREA",
+  "tags": [
+    "reverse-engineering",
+    "security",
+    "developer-tools",
+    "electron",
+    "apk",
+    "clean-room",
+    "sqlite",
+    "mcp"
+  ],
   "prompts": [],
   "resources": [],
   "tools": [
