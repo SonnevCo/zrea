@@ -13,6 +13,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-7FC8A0?style=flat-square&labelColor=181818" alt="MIT License" /></a>
   <a href="https://www.npmjs.com/org/sonnevhq"><img src="https://img.shields.io/badge/npm-zrea%20%7C%20%40sonnevhq-A3A6AE?style=flat-square&labelColor=181818" alt="npm @sonnevhq" /></a>
   <a href="https://github.com/sonnevco"><img src="https://img.shields.io/badge/GitHub%20Packages-%40sonnevco-A3A6AE?style=flat-square&labelColor=181818" alt="GitHub Packages @sonnevco" /></a>
+  <a href="https://lobehub.com/mcp/sonnevco-zrea"><img src="https://lobehub.com/badge/mcp/sonnevco-zrea" alt="LobeHub MCP" /></a>
+  <a href="https://glama.ai/mcp/servers/SonnevCo/zrea"><img src="https://img.shields.io/badge/Glama-MCP%20Server-F9EAD6?style=flat-square&labelColor=181818" alt="Glama MCP Server" /></a>
   <img src="https://img.shields.io/badge/MCP%20Schema-2%2C154%20B%20(5%20tools)-7FC8A0?style=flat-square&labelColor=181818" alt="2,154 B MCP Schema" />
   <img src="https://img.shields.io/badge/SKILL.md-4%2C179%20B-7FC8A0?style=flat-square&labelColor=181818" alt="4,179 B SKILL.md" />
   <img src="https://img.shields.io/badge/Node-%3E%3D20.12-F5F1EA?style=flat-square&labelColor=181818" alt="Node >= 20.12" />
@@ -136,6 +138,14 @@ Measured locally on **Windows (`win32/x64`), Node `v24.11.1`, `node:sqlite`** ag
 - **Two-Stage `--clean-room` Mode:** Strips verbatim source code and decompiled snippets, outputting only abstract behavioral contracts (`spec.md`, `openapi.json`, `schemas.ts`, `state-machine.json`, `io-vectors.json`) validated with `clean_room_verified: true`.
 - **Loopback Isolation & Safe Spawning:** Local daemon and generated mock servers bind strictly to `127.0.0.1`. External tools run via `execFile` with explicit argument arrays and timeouts—never shell-interpolated strings.
 - **Optional Scope Allowlist:** Restrict analyzed paths or disable remote URLs via `~/.zrea/config.json`.
+
+---
+
+## MCP Directories & Online Inspector
+
+- **Glama MCP Server Listing:** [glama.ai/mcp/servers/SonnevCo/zrea](https://glama.ai/mcp/servers/SonnevCo/zrea) — browse ZREA's 5 tools, inspect its quality score, or test it online with [MCP Inspector](https://glama.ai/mcp/inspector) before installing locally.
+- **LobeHub MCP Marketplace:** [lobehub.com/mcp/sonnevco-zrea](https://lobehub.com/mcp/sonnevco-zrea)
+- **Open Source Alternative:** Listed alongside open-source developer tools on [Open Source Alternative](https://opensourcealternative.dev).
 
 ---
 

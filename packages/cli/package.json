@@ -1,6 +1,7 @@
 {
   "name": "@sonnevhq/zrea",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "io.github.SonnevCo/zrea",
   "type": "module",
   "license": "MIT",
   "homepage": "https://zrea.sonnev.com",
