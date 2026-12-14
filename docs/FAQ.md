@@ -3,7 +3,7 @@
 ## General & Token Efficiency
 
 ### Why does ZREA expose only 5 MCP tools instead of 200+?
-Large MCP catalogs consume tens of thousands of tokens before an agent reads a single line of user context. ZREA routes all static, runtime, diffing, and clean-room verification workflows through five progressive tools (`probe`, `query`, `trace`, `diff`, `verify`) whose entire combined JSON schema is **2,154 bytes (~634 tokens)**, paired with a **4,179-byte `SKILL.md`**.
+Large MCP catalogs consume tens of thousands of tokens before an agent reads a single line of user context. ZREA routes all static, runtime, diffing, and clean-room verification workflows through five progressive tools (`probe`, `query`, `trace`, `diff`, `verify`) whose entire combined, 100%-annotated JSON schema is **3,066 bytes (~902 tokens, strictly `<= 3 KB`)**, paired with a **4,179-byte `SKILL.md`**.
 
 ### Can I use ZREA without MCP?
 Yes. Every MCP tool mirrors a first-class CLI command (`zrea probe`, `zrea query`, `zrea trace`, `zrea diff`, `zrea verify`) outputting structured JSON when `--json` is passed.

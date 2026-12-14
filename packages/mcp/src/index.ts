@@ -30,26 +30,29 @@ import { runDiff, runVerify } from "@sonnevhq/zrea-sandbox";
 export const ZREA_MCP_TOOLS: Tool[] = [
   {
     name: "probe",
-    description: "Fingerprint target (app/APK/ASAR/binary/URL), detect stack & SDKs, cache index, return session_id.",
+    description: "Fingerprint target, detect stack/SDKs, cache in SQLite, return session_id for query/trace/verify. Read-only; diff compares versions.",
+    annotations: { readOnlyHint: true, idempotentHint: true },
     inputSchema: {
       type: "object",
       properties: {
-        target: { type: "string" },
-        goal: { type: "string" },
-        clean_room: { type: "boolean" }
+        target: { type: "string", description: "Path/URL" },
+        goal: { type: "string", description: "Focus" },
+        clean_room: { type: "boolean", description: "Specs only" }
       },
       required: ["target"]
     }
   },
   {
     name: "query",
-    description: "Page token-budgeted indexed artifacts with deterministic cursor & mandatory redaction.",
+    description: "Page probe session_id artifacts via cursor with max_tokens cap & redaction. Static only; use trace for live runs.",
+    annotations: { readOnlyHint: true, idempotentHint: true },
     inputSchema: {
       type: "object",
       properties: {
-        session_id: { type: "string" },
+        session_id: { type: "string", description: "Probe ID" },
         kind: {
           type: "string",
+          description: "Category",
           enum: [
             "symbols",
             "strings",
@@ -63,60 +66,64 @@ export const ZREA_MCP_TOOLS: Tool[] = [
             "sdk_usage"
           ]
         },
-        selector: { type: "string" },
-        cursor: { type: "string" },
-        max_tokens: { type: "integer", minimum: 100, maximum: 4000 },
-        clean_room: { type: "boolean" }
+        selector: { type: "string", description: "Regex/*" },
+        cursor: { type: "string", description: "Page key" },
+        max_tokens: { type: "integer", minimum: 100, maximum: 4000, description: "Def 1500" },
+        clean_room: { type: "boolean", description: "Specs only" }
       },
       required: ["session_id", "kind", "selector"]
     }
   },
   {
     name: "trace",
-    description: "Capture runtime network/IPC events via isolated browser/proxy with local PII/secret redaction.",
+    description: "Capture live HTTP/WS/IPC for probe session_id in isolated profile with redaction. Use when static query misses.",
+    annotations: { readOnlyHint: true, openWorldHint: true },
     inputSchema: {
       type: "object",
       properties: {
-        session_id: { type: "string" },
-        mode: { type: "string", enum: ["web_cdp", "electron_ipc", "http_proxy", "frida"] },
-        url_or_launch: { type: "string" },
-        filter: { type: "string" },
-        duration_sec: { type: "integer", minimum: 1, maximum: 60 },
-        redact: { type: "boolean" }
+        session_id: { type: "string", description: "Probe ID" },
+        mode: { type: "string", description: "Driver", enum: ["web_cdp", "electron_ipc", "http_proxy", "frida"] },
+        url_or_launch: { type: "string", description: "URL/cmd" },
+        filter: { type: "string", description: "Host/IPC" },
+        duration_sec: { type: "integer", minimum: 1, maximum: 60, description: "Window" },
+        redact: { type: "boolean", description: "Def true" }
       },
       required: ["session_id", "mode"]
     }
   },
   {
     name: "diff",
-    description: "Diff two app/bundle/binary versions across endpoints, feature flags, IPC, SDKs, permissions, security, symbols.",
+    description: "Diff two versions or session_ids into a budgeted changelog. Standalone; use verify to test a rebuild.",
+    annotations: { readOnlyHint: true, idempotentHint: true },
     inputSchema: {
       type: "object",
       properties: {
-        target_a: { type: "string" },
-        target_b: { type: "string" },
+        target_a: { type: "string", description: "Baseline" },
+        target_b: { type: "string", description: "New ver" },
         focus: {
           type: "array",
+          description: "Dims",
           items: {
             type: "string",
             enum: ["endpoints", "feature_flags", "ipc", "symbols", "sdks", "permissions", "security"]
           }
         },
-        max_tokens: { type: "integer", minimum: 100, maximum: 4000 }
+        max_tokens: { type: "integer", minimum: 100, maximum: 4000, description: "Def 1500" }
       },
       required: ["target_a", "target_b"]
     }
   },
   {
     name: "verify",
-    description: "Export clean-room OpenAPI/Zod spec, generate local stateful mock server, or run differential parity tests.",
+    description: "Emit OpenAPI/Zod spec, 127.0.0.1 mock, or diff_test vs rebuild_cmd for session_id. Writes output_dir; returns parity.",
+    annotations: { destructiveHint: false },
     inputSchema: {
       type: "object",
       properties: {
-        session_id: { type: "string" },
-        mode: { type: "string", enum: ["generate_spec", "generate_mock", "diff_test"] },
-        rebuild_cmd: { type: "string" },
-        output_dir: { type: "string" }
+        session_id: { type: "string", description: "Probe ID" },
+        mode: { type: "string", description: "Action", enum: ["generate_spec", "generate_mock", "diff_test"] },
+        rebuild_cmd: { type: "string", description: "URL/cmd" },
+        output_dir: { type: "string", description: "Save dir" }
       },
       required: ["session_id", "mode"]
     }
@@ -206,7 +213,7 @@ export function createZreaMcpServer(options: ZreaToolDispatcherOptions = {}): Se
   const server = new Server(
     {
       name: "zrea",
-      version: "0.1.2"
+      version: "0.1.3"
     },
     {
       capabilities: {
@@ -215,7 +222,7 @@ export function createZreaMcpServer(options: ZreaToolDispatcherOptions = {}): Se
         resources: {}
       },
       instructions:
-        "ZREA by SONNEV — 5-tool zero-bloat reverse-engineering MCP server (2,154 B tool schema). Always start with probe(target) to fingerprint and cache in local SQLite, then use token-budgeted query(session_id, kind, selector) with mandatory local secret/PII redaction, diff(target_a, target_b) for behavioral changelogs, and verify(session_id, mode) for clean-room OpenAPI/Zod specs and differential parity testing."
+        `ZREA by SONNEV — 5-tool zero-bloat reverse-engineering MCP server (${measureToolSchemaBytes().toLocaleString("en-US")} B annotated tool schema, <= 3 KB). Always start with probe(target) to fingerprint and cache in local SQLite, then use token-budgeted query(session_id, kind, selector) with mandatory local secret/PII redaction, trace() for live runtime capture, diff(target_a, target_b) for behavioral changelogs, and verify(session_id, mode) for clean-room OpenAPI/Zod specs and differential parity testing.`
     }
   );
 

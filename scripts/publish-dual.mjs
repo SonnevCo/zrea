@@ -20,7 +20,10 @@ function syncSharedFiles() {
     const pkgDir = path.join(rootDir, "packages", pkg);
     fs.copyFileSync(licenseSrc, path.join(pkgDir, "LICENSE"));
     if (pkg === "cli") {
-      fs.copyFileSync(readmeSrc, path.join(pkgDir, "README.md"));
+      const cliReadme = fs
+        .readFileSync(readmeSrc, "utf8")
+        .replaceAll("docs/assets/", "https://raw.githubusercontent.com/SonnevCo/zrea/main/docs/assets/");
+      fs.writeFileSync(path.join(pkgDir, "README.md"), cliReadme, "utf8");
       const cliSkillDir = path.join(pkgDir, "skill");
       fs.mkdirSync(cliSkillDir, { recursive: true });
       fs.copyFileSync(skillSrc, path.join(cliSkillDir, "SKILL.md"));
@@ -41,6 +44,12 @@ function stageGitHubPackages(stagingDir) {
     "@sonnevhq/zrea": "@sonnevco/zrea"
   };
 
+  const versionMap = {};
+  for (const pkg of packages) {
+    const pJson = JSON.parse(fs.readFileSync(path.join(rootDir, "packages", pkg, "package.json"), "utf8"));
+    versionMap[pJson.name] = pJson.version;
+  }
+
   for (const pkg of packages) {
     const srcDir = path.join(rootDir, "packages", pkg);
     const dstDir = path.join(stagingDir, pkg);
@@ -60,7 +69,7 @@ function stageGitHubPackages(stagingDir) {
       const updatedDeps = {};
       for (const [dep, ver] of Object.entries(pkgJson.dependencies)) {
         const mappedName = nameMap[dep] ?? dep;
-        updatedDeps[mappedName] = ver === "workspace:*" ? `^${pkgJson.version}` : ver;
+        updatedDeps[mappedName] = ver === "workspace:*" ? `^${versionMap[dep] ?? pkgJson.version}` : ver;
       }
       pkgJson.dependencies = updatedDeps;
     }

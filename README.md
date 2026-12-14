@@ -15,7 +15,7 @@
   <a href="https://github.com/sonnevco"><img src="https://img.shields.io/badge/GitHub%20Packages-%40sonnevco-A3A6AE?style=flat-square&labelColor=181818" alt="GitHub Packages @sonnevco" /></a>
   <a href="https://lobehub.com/mcp/sonnevco-zrea"><img src="https://lobehub.com/badge/mcp/sonnevco-zrea" alt="LobeHub MCP" /></a>
   <a href="https://glama.ai/mcp/servers/SonnevCo/zrea"><img src="https://img.shields.io/badge/Glama-MCP%20Server-F9EAD6?style=flat-square&labelColor=181818" alt="Glama MCP Server" /></a>
-  <img src="https://img.shields.io/badge/MCP%20Schema-2%2C154%20B%20(5%20tools)-7FC8A0?style=flat-square&labelColor=181818" alt="2,154 B MCP Schema" />
+  <img src="https://img.shields.io/badge/MCP%20Schema-3%2C066%20B%20(%3C%3D3KB)-7FC8A0?style=flat-square&labelColor=181818" alt="3,066 B Annotated MCP Schema" />
   <img src="https://img.shields.io/badge/SKILL.md-4%2C179%20B-7FC8A0?style=flat-square&labelColor=181818" alt="4,179 B SKILL.md" />
   <img src="https://img.shields.io/badge/Node-%3E%3D20.12-F5F1EA?style=flat-square&labelColor=181818" alt="Node >= 20.12" />
 </p>
@@ -27,7 +27,7 @@
 
 ---
 
-**ZREA** (*Zero-Bloat Reverse Engineer Anything*) is an open-source, cross-platform (Windows, macOS, Linux) reverse-engineering engine designed for AI coding agents (**Claude Code, Codex, Cursor, Gemini CLI**). It combines a **4,179-byte universal `SKILL.md`**, a **2,154-byte 5-tool MCP server and CLI**, a **shared `127.0.0.1` SQLite cache daemon**, **mandatory local secret/PII redaction**, **cross-version behavioral diffing**, and **two-stage clean-room parity verification**—with zero forced browser disruption and zero local paywalls.
+**ZREA** (*Zero-Bloat Reverse Engineer Anything*) is an open-source, cross-platform (Windows, macOS, Linux) reverse-engineering engine designed for AI coding agents (**Claude Code, Codex, Cursor, Gemini CLI**). It combines a **4,179-byte universal `SKILL.md`**, a **3,066-byte (`<= 3 KB`) fully annotated 5-tool MCP server and CLI**, a **shared `127.0.0.1` SQLite cache daemon**, **mandatory local secret/PII redaction**, **cross-version behavioral diffing**, and **two-stage clean-room parity verification**—with zero forced browser disruption and zero local paywalls.
 
 ## 30-Second Quickstart
 
@@ -64,7 +64,7 @@ pnpm demo:cleanroom  # Clean-room spec -> stateful 127.0.0.1 mock -> 5/5 (100%) 
 | Capability | **ZREA (SONNEV)** | Heavy 200+ Tool MCPs (e.g. REA*) | Skill-Only Guides (e.g. leanrea*) | Single-Engine MCPs (Ghidra/IDA/r2) |
 | :--- | :---: | :---: | :---: | :---: |
 | **MCP Tool Count** | **5 tools** | 200+ tools | 0 (shell-only) | 20–60 tools |
-| **MCP JSON Schema Footprint** | **2,154 B (~634 tokens)** | ~3.35 MB* | N/A | Varies |
+| **MCP JSON Schema Footprint** | **3,066 B (~902 tokens, 100% annotated)** | ~3.35 MB* | N/A | Varies |
 | **Universal `SKILL.md` Footprint** | **4,179 B (~1,228 tokens)** | N/A | ~8 KB* | N/A |
 | **Shared Persistent SQLite Cache** | **Yes (`5.35 ms` hit)** | Session-scoped | No | Project-scoped |
 | **Hard Server-Side `max_tokens` Cap** | **Yes (1500 def / 4000 max)** | Varies | Manual | Rare |
@@ -117,7 +117,7 @@ Measured locally on **Windows (`win32/x64`), Node `v24.11.1`, `node:sqlite`** ag
 
 | Benchmark | Measured Result | Notes |
 | :--- | :---: | :--- |
-| **MCP Tool Catalog (all 5 tools)** | **2,154 bytes** | ~634 est. tokens (strictly `<= 3 KB`) |
+| **MCP Tool Catalog (all 5 tools)** | **3,066 bytes** | ~902 est. tokens (strictly `<= 3 KB`, 100% param docs & MCP annotations) |
 | **Universal `skill/SKILL.md`** | **4,179 bytes** | ~1,228 est. tokens (strictly `<= 6 KB`) |
 | **Electron `.asar` Cached Probe** | **5.35 ms** | SQLite SHA-256 cache hit (cold: `1,360.9 ms`) |
 | **Electron IPC Graph Query** | **3.29 ms** | 5 bidirectional channels + `contextBridge` mapped |

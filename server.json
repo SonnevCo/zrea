@@ -2,18 +2,18 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.SonnevCo/zrea",
   "title": "ZREA — Zero-Bloat Reverse Engineer Anything",
-  "description": "5-tool reverse-engineering MCP (2,154 B schema) with SQLite cache, redaction & clean-room parity.",
+  "description": "5-tool reverse-engineering MCP (3,066 B annotated schema, <= 3 KB) with SQLite cache & redaction.",
   "repository": {
     "url": "https://github.com/SonnevCo/zrea",
     "source": "github"
   },
   "websiteUrl": "https://zrea.sonnev.com",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@sonnevhq/zrea",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "runtimeHint": "npx",
       "packageArguments": [
         {

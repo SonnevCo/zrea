@@ -1,6 +1,6 @@
 {
   "name": "@sonnevhq/zrea-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "license": "MIT",
   "homepage": "https://zrea.sonnev.com",
@@ -11,7 +11,7 @@
   },
   "author": "SONNEV <support@sonnev.com> (https://sonnev.com)",
   "maintainers": [{ "name": "some1-ops", "url": "https://github.com/some1-ops" }],
-  "description": "Zero-bloat 5-tool MCP server for ZREA (2,154 B total JSON schema footprint across all 5 tools).",
+  "description": "Zero-bloat 5-tool MCP server for ZREA (<= 3 KB annotated JSON schema footprint across all 5 tools).",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": ["dist", "LICENSE"],

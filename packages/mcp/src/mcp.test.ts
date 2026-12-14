@@ -21,11 +21,19 @@ afterEach(() => {
 });
 
 describe("@sonnevhq/zrea-mcp 5-tool schema budget & dispatch", () => {
-  it("exposes exactly 5 tools with <= 3 KB total JSON schema footprint", () => {
+  it("exposes exactly 5 tools with <= 3 KB total JSON schema footprint, 100% parameter descriptions, and MCP annotations", () => {
     expect(ZREA_MCP_TOOLS).toHaveLength(5);
     expect(ZREA_MCP_TOOLS.map((t) => t.name)).toEqual(["probe", "query", "trace", "diff", "verify"]);
     const bytes = measureToolSchemaBytes();
     expect(bytes).toBeLessThanOrEqual(3072);
+    for (const tool of ZREA_MCP_TOOLS) {
+      expect(tool.description && tool.description.length).toBeGreaterThan(40);
+      expect(tool.annotations).toBeDefined();
+      const props = (tool.inputSchema.properties ?? {}) as Record<string, { description?: string }>;
+      for (const [paramName, schema] of Object.entries(props)) {
+        expect(schema.description, `${tool.name}.${paramName} must have a description`).toBeTruthy();
+      }
+    }
   });
 
   it("dispatches probe -> query -> verify over localhost HTTP MCP server", async () => {
