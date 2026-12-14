@@ -2,15 +2,78 @@
   "author": "SONNEV",
   "authorUrl": "https://github.com/SonnevCo",
   "category": "developer",
-  "stdio": {
-    "command": "npx",
-    "args": [
-      "-y",
-      "@sonnevhq/zrea",
-      "mcp"
-    ]
-  },
-  "description": "ZREA — Zero-Bloat Reverse Engineer Anything. Unified 5-tool MCP + CLI reverse-engineering engine by SONNEV with persistent SQLite caching, mandatory local redaction, and clean-room parity verification.",
+  "deploymentOptions": [
+    {
+      "connection": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@sonnevhq/zrea",
+          "mcp"
+        ]
+      },
+      "description": "Run ZREA's 5-tool zero-bloat MCP server directly via npx ('npx -y @sonnevhq/zrea mcp') with zero external binary prerequisites and native node:sqlite caching.",
+      "installationDetails": {
+        "packageName": "@sonnevhq/zrea"
+      },
+      "installationMethod": "npm",
+      "isRecommended": true,
+      "systemDependencies": [
+        {
+          "checkCommand": "node --version",
+          "installInstructions": {
+            "macos": "Install Node.js via Homebrew: brew install node",
+            "manual": "Visit https://nodejs.org/en/download/ to download and install Node.js (>= 22.5)",
+            "windows": "Download and install Node.js from https://nodejs.org/en/download/",
+            "linux_debian": "Install Node.js 22+ via NodeSource or nvm"
+          },
+          "name": "nodejs",
+          "requiredVersion": ">=22.5",
+          "type": "runtime",
+          "versionParsingRequired": true
+        }
+      ]
+    },
+    {
+      "connection": {
+        "type": "stdio",
+        "command": "node",
+        "args": [
+          "packages/cli/dist/index.js",
+          "mcp"
+        ]
+      },
+      "description": "Build and run ZREA locally from the open-source MIT repository.",
+      "installationDetails": {
+        "repositoryUrlToClone": "https://github.com/SonnevCo/zrea.git",
+        "setupSteps": [
+          "Clone the repository: git clone https://github.com/SonnevCo/zrea.git",
+          "Install workspace dependencies: pnpm install",
+          "Build all packages: pnpm build",
+          "Start the 5-tool MCP server: node packages/cli/dist/index.js mcp"
+        ]
+      },
+      "installationMethod": "manual",
+      "isRecommended": false,
+      "systemDependencies": [
+        {
+          "checkCommand": "node --version",
+          "installInstructions": {
+            "macos": "Install Node.js via Homebrew: brew install node",
+            "manual": "Visit https://nodejs.org/en/download/",
+            "windows": "Download and install Node.js from https://nodejs.org/en/download/",
+            "linux_debian": "Install Node.js 22+ via NodeSource or nvm"
+          },
+          "name": "nodejs",
+          "requiredVersion": ">=22.5",
+          "type": "runtime",
+          "versionParsingRequired": true
+        }
+      ]
+    }
+  ],
+  "description": "ZREA by SONNEV — Zero-Bloat Reverse Engineer Anything. Unified 5-tool MCP server (2,154 B schema) + CLI with native node:sqlite caching, mandatory local secret/PII redaction, cross-version diffing, and clean-room differential parity verification.",
   "homepage": "https://zrea.sonnev.com",
   "icon": "https://raw.githubusercontent.com/SonnevCo/zrea/main/docs/assets/logo.png",
   "identifier": "sonnevco-zrea",
@@ -25,8 +88,54 @@
     "sqlite",
     "mcp"
   ],
-  "prompts": [],
-  "resources": [],
+  "prompts": [
+    {
+      "name": "probe_and_audit",
+      "description": "Fingerprint a target app/binary/bundle with ZREA and map endpoints, IPC channels, and SDK usage under a strict token budget.",
+      "arguments": [
+        {
+          "name": "target",
+          "description": "Local file/directory path, .asar, APK, binary, or URL",
+          "required": true
+        },
+        {
+          "name": "goal",
+          "description": "Optional focus such as auth flow, IPC handlers, or feature flags",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "clean_room_rebuild",
+      "description": "Run a two-stage clean-room workflow: extract abstract OpenAPI 3.1/Zod contracts (zero verbatim code) and verify differential parity.",
+      "arguments": [
+        {
+          "name": "target",
+          "description": "Target application or bundle to analyze cleanly",
+          "required": true
+        },
+        {
+          "name": "rebuild_cmd",
+          "description": "Optional local server URL or command to verify against recorded vectors",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "name": "Supported Reverse-Engineering Targets",
+      "description": "Target types, built-in static analyzers, and optional lazy external bridges supported by ZREA.",
+      "uri": "zrea://supported-targets",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "ZREA 4-Tier Zero-Bloat Architecture",
+      "description": "Protocol budget guarantees, local SQLite cache behavior, mandatory PII/secret redaction, and clean-room boundaries.",
+      "uri": "zrea://architecture",
+      "mimeType": "application/json"
+    }
+  ],
   "tools": [
     {
       "name": "probe",
@@ -34,19 +143,11 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "target": {
-            "type": "string"
-          },
-          "goal": {
-            "type": "string"
-          },
-          "clean_room": {
-            "type": "boolean"
-          }
+          "target": { "type": "string" },
+          "goal": { "type": "string" },
+          "clean_room": { "type": "boolean" }
         },
-        "required": [
-          "target"
-        ]
+        "required": ["target"]
       }
     },
     {
@@ -55,44 +156,17 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "session_id": {
-            "type": "string"
-          },
+          "session_id": { "type": "string" },
           "kind": {
             "type": "string",
-            "enum": [
-              "symbols",
-              "strings",
-              "ast",
-              "decompile",
-              "call_graph",
-              "ipc",
-              "endpoints",
-              "configs",
-              "manifest",
-              "sdk_usage"
-            ]
+            "enum": ["symbols", "strings", "ast", "decompile", "call_graph", "ipc", "endpoints", "configs", "manifest", "sdk_usage"]
           },
-          "selector": {
-            "type": "string"
-          },
-          "cursor": {
-            "type": "string"
-          },
-          "max_tokens": {
-            "type": "integer",
-            "minimum": 100,
-            "maximum": 4000
-          },
-          "clean_room": {
-            "type": "boolean"
-          }
+          "selector": { "type": "string" },
+          "cursor": { "type": "string" },
+          "max_tokens": { "type": "integer", "minimum": 100, "maximum": 4000 },
+          "clean_room": { "type": "boolean" }
         },
-        "required": [
-          "session_id",
-          "kind",
-          "selector"
-        ]
+        "required": ["session_id", "kind", "selector"]
       }
     },
     {
@@ -101,37 +175,14 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "session_id": {
-            "type": "string"
-          },
-          "mode": {
-            "type": "string",
-            "enum": [
-              "web_cdp",
-              "electron_ipc",
-              "http_proxy",
-              "frida"
-            ]
-          },
-          "url_or_launch": {
-            "type": "string"
-          },
-          "filter": {
-            "type": "string"
-          },
-          "duration_sec": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 60
-          },
-          "redact": {
-            "type": "boolean"
-          }
+          "session_id": { "type": "string" },
+          "mode": { "type": "string", "enum": ["web_cdp", "electron_ipc", "http_proxy", "frida"] },
+          "url_or_launch": { "type": "string" },
+          "filter": { "type": "string" },
+          "duration_sec": { "type": "integer", "minimum": 1, "maximum": 60 },
+          "redact": { "type": "boolean" }
         },
-        "required": [
-          "session_id",
-          "mode"
-        ]
+        "required": ["session_id", "mode"]
       }
     },
     {
@@ -140,37 +191,18 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "target_a": {
-            "type": "string"
-          },
-          "target_b": {
-            "type": "string"
-          },
+          "target_a": { "type": "string" },
+          "target_b": { "type": "string" },
           "focus": {
             "type": "array",
             "items": {
               "type": "string",
-              "enum": [
-                "endpoints",
-                "feature_flags",
-                "ipc",
-                "symbols",
-                "sdks",
-                "permissions",
-                "security"
-              ]
+              "enum": ["endpoints", "feature_flags", "ipc", "symbols", "sdks", "permissions", "security"]
             }
           },
-          "max_tokens": {
-            "type": "integer",
-            "minimum": 100,
-            "maximum": 4000
-          }
+          "max_tokens": { "type": "integer", "minimum": 100, "maximum": 4000 }
         },
-        "required": [
-          "target_a",
-          "target_b"
-        ]
+        "required": ["target_a", "target_b"]
       }
     },
     {
@@ -179,30 +211,14 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "session_id": {
-            "type": "string"
-          },
-          "mode": {
-            "type": "string",
-            "enum": [
-              "generate_spec",
-              "generate_mock",
-              "diff_test"
-            ]
-          },
-          "rebuild_cmd": {
-            "type": "string"
-          },
-          "output_dir": {
-            "type": "string"
-          }
+          "session_id": { "type": "string" },
+          "mode": { "type": "string", "enum": ["generate_spec", "generate_mock", "diff_test"] },
+          "rebuild_cmd": { "type": "string" },
+          "output_dir": { "type": "string" }
         },
-        "required": [
-          "session_id",
-          "mode"
-        ]
+        "required": ["session_id", "mode"]
       }
     }
   ],
-  "version": "0.1.0"
+  "version": "0.1.2"
 }

@@ -8,12 +8,12 @@
     "source": "github"
   },
   "websiteUrl": "https://zrea.sonnev.com",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@sonnevhq/zrea",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "runtimeHint": "npx",
       "packageArguments": [
         {
