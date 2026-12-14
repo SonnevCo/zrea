@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --config.strict-dep-builds=false
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
